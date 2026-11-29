@@ -560,8 +560,8 @@ fn f_slice(v: teraval.TeraValue,
            args: [teraval.TeraValue]) -> Result<teraval.TeraValue, teraerror.TeraError>
     let xs = items_of("slice", v)!
     let n = list.len(xs)
-    let start = clamp(int_arg("slice", args, 0, 0)!, n)
-    let end = clamp(int_arg("slice", args, 1, n)!, n)
+    let start = int.clamp(int_arg("slice", args, 0, 0)!, 0, n)
+    let end = int.clamp(int_arg("slice", args, 1, n)!, 0, n)
     var out: [teraval.TeraValue] = []
     for i in start..end
         list.push(out, xs[i])
@@ -573,13 +573,6 @@ fn f_slice(v: teraval.TeraValue,
             ok_str(str.join(parts, ""))
         _           =>
             Ok(ValueList(out))
-
-fn clamp(i: Int, n: Int) -> Int
-    if i < 0
-        return 0
-    if i > n
-        return n
-    i
 
 fn f_map(v: teraval.TeraValue,
          args: [teraval.TeraValue]) -> Result<teraval.TeraValue, teraerror.TeraError>

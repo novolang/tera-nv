@@ -145,18 +145,13 @@ pub fn span_at(template: Str, source: Str, offset: Int) -> TeraSpan []
     var line = 1
     var start = 0
     var i = 0
-    let end = min_int(offset, str.len(source))
+    let end = math.min(offset, str.len(source))
     while i < end
         if str.byte_at_or(source, i, 0) == '\n'
             line = line + 1
             start = i + 1
         i = i + 1
     TeraSpan { template: template, line: line, column: offset - start + 1, offset: offset }
-
-fn min_int(a: Int, b: Int) -> Int
-    if a < b
-        return a
-    b
 
 // nearest is the name in `candidates` closest to `name`, or empty when
 // none is within two edits.
@@ -186,7 +181,7 @@ fn edit_distance(a: Str, b: Str) -> Int
             var cost = 1
             if str.byte_at_or(a, i, 0) == str.byte_at_or(b, j, 0)
                 cost = 0
-            list.push(next, min_int(min_int(row[j + 1] + 1, next[j] + 1), row[j] + cost))
+            list.push(next, math.min(math.min(row[j + 1] + 1, next[j] + 1), row[j] + cost))
         row = next
     row[str.len(b)]
 
@@ -282,4 +277,4 @@ fn word_width(text: Str, from: Int) -> Int
     n
 
 fn is_word(b: Int) -> Bool
-    b >= 'a' and b <= 'z' or b >= 'A' and b <= 'Z' or b >= '0' and b <= '9' or b == '_' or b == '.'
+    ascii.is_ident(b) or b == '.'
